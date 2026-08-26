@@ -10690,9 +10690,9 @@ MonoBehaviour:
   - label: "\xC0 PROPOS"
     button: {fileID: 152800074}
     action: 0
-    sceneName: 
+    sceneName: About
     webAddress: 
-    sceneAsset: {fileID: 0}
+    sceneAsset: {fileID: 102900000, guid: 605b088bd42dae84299e198975606b89, type: 3}
   - label: QUITTER L'APPLICATION
     button: {fileID: 1080640194}
     action: 4
