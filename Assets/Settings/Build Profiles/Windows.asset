@@ -28,6 +28,10 @@ MonoBehaviour:
     m_path: Assets/Scenes/Calibration.unity
   - m_enabled: 1
     m_path: Assets/Scenes/SCENE DE JEU.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/About.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/Soutenir.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

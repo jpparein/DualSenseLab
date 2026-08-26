@@ -20,11 +20,16 @@ public sealed class DualSenseAboutController : MonoBehaviour
     private Vector2 creditsOrigin;
     private Vector2[] shapeOrigins;
     private float scrollPosition;
+    private float effectiveLoopDistance;
 
     private void Awake()
     {
+        Canvas.ForceUpdateCanvases();
         if (creditsContent != null)
+        {
             creditsOrigin = creditsContent.anchoredPosition;
+            effectiveLoopDistance = Mathf.Max(loopDistance, creditsContent.rect.height);
+        }
 
         shapeOrigins = new Vector2[backgroundShapes != null ? backgroundShapes.Length : 0];
         for (int i = 0; i < shapeOrigins.Length; i++)
@@ -55,13 +60,13 @@ public sealed class DualSenseAboutController : MonoBehaviour
 
         scrollPosition = Mathf.Repeat(
             scrollPosition + scrollSpeed * Time.unscaledDeltaTime + manual,
-            loopDistance);
+            effectiveLoopDistance);
         creditsContent.anchoredPosition = creditsOrigin + Vector2.up * scrollPosition;
 
         if (creditsGroup != null)
         {
             float fadeIn = Mathf.Clamp01(scrollPosition / fadeDistance);
-            float fadeOut = Mathf.Clamp01((loopDistance - scrollPosition) / fadeDistance);
+            float fadeOut = Mathf.Clamp01((effectiveLoopDistance - scrollPosition) / fadeDistance);
             creditsGroup.alpha = Mathf.Min(fadeIn, fadeOut);
         }
     }

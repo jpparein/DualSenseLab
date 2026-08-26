@@ -12,7 +12,7 @@ public static class DualSenseAboutSceneSetup
 {
     private const string ScenePath = "Assets/Scenes/About.unity";
     private const string RootName = "DualSenseLab About UI";
-    private const string LayoutMarkerName = "Mise en page simple v2";
+    private const string LayoutMarkerName = "Mise en page automatique v3";
 
     private static readonly Color Background = new Color(.015f, .02f, .045f, 1f);
     private static readonly Color Header = new Color(.025f, .035f, .075f, .98f);
@@ -116,10 +116,21 @@ public static class DualSenseAboutSceneSetup
 
         RectTransform viewport = CreatePanel(canvasRect, "Fenêtre du générique", new Vector2(0f, -10f), new Vector2(1400f, 820f), new Color(.025f, .035f, .07f, .34f), new Vector2(.5f, .5f));
         viewport.gameObject.AddComponent<RectMask2D>();
-        RectTransform content = CreateRect(viewport, "Contenu du générique", new Vector2(0f, -25f), new Vector2(1120f, 2100f), new Vector2(.5f, 1f));
+        RectTransform content = CreateRect(viewport, "Contenu du générique", new Vector2(0f, -25f), new Vector2(1120f, 0f), new Vector2(.5f, 1f));
         CanvasGroup creditsGroup = content.gameObject.AddComponent<CanvasGroup>();
+        VerticalLayoutGroup verticalLayout = content.gameObject.AddComponent<VerticalLayoutGroup>();
+        verticalLayout.padding = new RectOffset(90, 90, 65, 80);
+        verticalLayout.spacing = 24f;
+        verticalLayout.childAlignment = TextAnchor.UpperCenter;
+        verticalLayout.childControlWidth = true;
+        verticalLayout.childControlHeight = true;
+        verticalLayout.childForceExpandWidth = true;
+        verticalLayout.childForceExpandHeight = false;
+        ContentSizeFitter sizeFitter = content.gameObject.AddComponent<ContentSizeFitter>();
+        sizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        sizeFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        BuildCredits(content, controllerSprite, circle, out Button github);
+        BuildAutomaticCredits(content, controllerSprite, out Button github);
 
         RectTransform footer = CreatePanel(canvasRect, "Pied de page", new Vector2(0f, 24f), new Vector2(1920f, 48f), Header, new Vector2(.5f, 0f));
         CreateText(footer, "Aide", "DÉFILEMENT AUTOMATIQUE   •   MOLETTE OU STICK DROIT POUR PARCOURIR   •   ÉCHAP / ROND POUR REVENIR", Vector2.zero, new Vector2(1150f, 28f), 13, Muted, FontStyle.Bold, TextAnchor.MiddleCenter);
@@ -131,7 +142,7 @@ public static class DualSenseAboutSceneSetup
         SerializedObject serializedController = new SerializedObject(controller);
         serializedController.FindProperty("creditsContent").objectReferenceValue = content;
         serializedController.FindProperty("creditsGroup").objectReferenceValue = creditsGroup;
-        serializedController.FindProperty("loopDistance").floatValue = 1980f;
+        serializedController.FindProperty("loopDistance").floatValue = 100f;
         SerializedProperty shapeArray = serializedController.FindProperty("backgroundShapes");
         shapeArray.arraySize = shapes.Count;
         for (int i = 0; i < shapes.Count; i++)
@@ -142,6 +153,75 @@ public static class DualSenseAboutSceneSetup
         UnityEventTools.AddPersistentListener(github.onClick, controller.OpenGitHub);
         EditorUtility.SetDirty(controller);
         EditorSceneManager.MarkSceneDirty(scene);
+    }
+
+    private static void BuildAutomaticCredits(RectTransform content, Sprite controllerSprite, out Button github)
+    {
+        RectTransform logoRow = CreateLayoutRow(content, "Visuel DualSense", 150f);
+        Image controllerImage = CreateImage(logoRow, "DualSense", Vector2.zero, new Vector2(280f, 145f), Color.white, controllerSprite).GetComponent<Image>();
+        controllerImage.preserveAspect = true;
+
+        AddLayoutText(content, "Nom", "DualSenseLab", 62f, 46, Color.white, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Signature", "DIAGNOSTIQUER  •  TESTER  •  CALIBRER", 34f, 18, Cyan, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Introduction", "Un atelier numérique conçu pour contrôler une DualSense en temps réel et valider une réparation avec des résultats clairs et mesurables.", 82f, 19, Muted, FontStyle.Normal, 1.15f);
+
+        AddSeparator(content);
+        AddHeading(content, "L’APPLICATION");
+        AddLayoutText(content, "Mission", "DualSenseLab rassemble les contrôles essentiels après démontage, nettoyage ou remplacement de composants. Les entrées de la manette sont affichées immédiatement afin d’identifier rapidement une commande ou un capteur défaillant.", 125f, 19, Muted, FontStyle.Normal, 1.2f);
+
+        AddSeparator(content);
+        AddHeading(content, "FONCTIONNALITÉS");
+        Text features = AddLayoutText(content, "Liste", "BOUTONS ET D-PAD\nSTICKS, CLICS L3/R3 ET GÂCHETTES ANALOGIQUES\nGYROSCOPE, ACCÉLÉROMÈTRE ET PAVÉ TACTILE\nVIBRATIONS, HAUT-PARLEUR, MICROPHONE ET BATTERIE\nCALIBRATION MATÉRIELLE GUIDÉE DES JOYSTICKS", 230f, 19, Color.white, FontStyle.Normal, 1.55f);
+        features.alignment = TextAnchor.MiddleCenter;
+
+        AddSeparator(content);
+        AddHeading(content, "CRÉATION");
+        AddLayoutText(content, "Auteur titre", "CONCEPTION ET DÉVELOPPEMENT", 28f, 14, Cyan, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Auteur nom", "PAREIN JEAN-PHILIPPE", 46f, 30, Color.white, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Version", "DualSenseLab  •  Version 1.0  •  2026", 30f, 17, Muted, FontStyle.Normal, 1f);
+
+        AddSeparator(content);
+        AddHeading(content, "OPEN SOURCE · LICENCE MIT");
+        AddLayoutText(content, "Licence", "Le code source peut être utilisé, modifié et redistribué librement sous réserve de conserver la notice de copyright.", 76f, 18, Muted, FontStyle.Normal, 1.15f);
+        RectTransform githubRow = CreateLayoutRow(content, "Accès au projet", 68f);
+        github = CreateButton(githubRow, "GitHub", "OUVRIR LE PROJET SUR GITHUB  ↗", Vector2.zero, new Vector2(500f, 52f), new Color(0f, .62f, .72f, 1f), Color.white, new Vector2(.5f, .5f));
+
+        AddSeparator(content);
+        AddLayoutText(content, "Copyright", "Copyright © 2026 Parein Jean-Philippe", 34f, 19, Color.white, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Avertissement", "Projet indépendant, non affilié ni approuvé par Sony Interactive Entertainment. PlayStation et DualSense sont des marques appartenant à leurs propriétaires respectifs.", 78f, 16, Muted, FontStyle.Normal, 1.15f);
+        AddLayoutText(content, "Remerciements", "Réalisé avec Unity et le nouveau Input System. Merci aux communautés du logiciel libre et de la réparation électronique.", 68f, 16, Muted, FontStyle.Normal, 1.15f);
+        AddLayoutText(content, "Conclusion", "MERCI D’UTILISER DUALSENSELAB", 48f, 27, Cyan, FontStyle.Bold, 1f);
+        AddLayoutText(content, "Fin", "TESTER AVEC PRÉCISION. RÉPARER AVEC CONFIANCE.", 30f, 14, Muted, FontStyle.Bold, 1f);
+    }
+
+    private static Text AddLayoutText(RectTransform parent, string name, string value, float height, int fontSize, Color color, FontStyle style, float lineSpacing)
+    {
+        Text text = CreateText(parent, name, value, Vector2.zero, new Vector2(940f, height), fontSize, color, style, TextAnchor.MiddleCenter);
+        text.lineSpacing = lineSpacing;
+        LayoutElement element = text.gameObject.AddComponent<LayoutElement>();
+        element.preferredHeight = height;
+        element.flexibleHeight = 0f;
+        return text;
+    }
+
+    private static void AddHeading(RectTransform parent, string title)
+    {
+        AddLayoutText(parent, title, title, 40f, 22, Cyan, FontStyle.Bold, 1f);
+    }
+
+    private static void AddSeparator(RectTransform parent)
+    {
+        RectTransform row = CreateLayoutRow(parent, "Séparateur", 22f);
+        CreateImage(row, "Ligne", Vector2.zero, new Vector2(760f, 2f), new Color(0f, 1f, 1f, .28f));
+    }
+
+    private static RectTransform CreateLayoutRow(RectTransform parent, string name, float height)
+    {
+        RectTransform row = CreateRect(parent, name, Vector2.zero, new Vector2(940f, height), new Vector2(.5f, .5f));
+        LayoutElement element = row.gameObject.AddComponent<LayoutElement>();
+        element.preferredHeight = height;
+        element.flexibleHeight = 0f;
+        return row;
     }
 
     private static void BuildCredits(RectTransform content, Sprite controllerSprite, Sprite circle, out Button github)

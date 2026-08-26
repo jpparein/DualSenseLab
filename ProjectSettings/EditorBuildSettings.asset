@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/About.unity
     guid: 605b088bd42dae84299e198975606b89
+  - enabled: 1
+    path: Assets/Scenes/Soutenir.unity
+    guid: f2b87cbcf9bf31840b3d61a082f0f174
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
