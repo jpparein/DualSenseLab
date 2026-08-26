@@ -3,6 +3,7 @@
 ![Unity](https://img.shields.io/badge/Unity-000000?logo=unity&logoColor=white)
 ![C%23](https://img.shields.io/badge/C%23-512BD4?logo=csharp&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white)
+![DualSense](https://img.shields.io/badge/Manette-PS5%20DualSense-003791?logo=playstation&logoColor=white)
 ![Licence MIT](https://img.shields.io/badge/Licence-MIT-green)
 
 **DualSenseLab** est un outil développé avec Unity permettant de tester, diagnostiquer et calibrer une manette PlayStation 5 DualSense depuis un PC Windows.
@@ -75,17 +76,6 @@ Puis :
 2. branche la DualSense en USB ou connecte-la en Bluetooth ;
 3. lance le projet ;
 4. sélectionne le test souhaité.
-
-## Organisation des captures
-
-```text
-DualSenseLab/
-├── README.md
-└── Screenshots/
-    ├── DualsenseTester.png
-    ├── Calibration.png
-    └── Scene-de-jeu.png
-```
 
 ## Technologies utilisées
 
