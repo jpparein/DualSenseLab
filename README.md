@@ -1,93 +1,87 @@
-# DualSenseLab
+# DualSenseLab — PS5 DualSense controller tester for Windows
+
+**[🇬🇧 English](README.md) · [🇫🇷 Français](README.fr.md)**
 
 ![Unity](https://img.shields.io/badge/Unity-000000?logo=unity&logoColor=white)
 ![C%23](https://img.shields.io/badge/C%23-512BD4?logo=csharp&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white)
-![DualSense](https://img.shields.io/badge/Manette-PS5%20DualSense-003791?logo=playstation&logoColor=white)
-![Licence MIT](https://img.shields.io/badge/Licence-MIT-green)
+![DualSense](https://img.shields.io/badge/Controller-PS5%20DualSense-003791?logo=playstation&logoColor=white)
+![MIT license](https://img.shields.io/badge/License-MIT-green)
 
-**DualSenseLab** est un outil développé avec Unity permettant de tester, diagnostiquer et calibrer une manette PlayStation 5 DualSense depuis un PC Windows.
+**DualSenseLab** is a Unity application for testing, diagnosing and calibrating a PlayStation 5 DualSense controller on a Windows PC. It shows controller inputs in real time and includes a 3D scene so you can check how the controller behaves in a game-like environment.
 
-Il affiche en temps réel les entrées de la manette et propose également une scène 3D pour vérifier son comportement dans des conditions proches d’un jeu.
+**[Download the Windows build](Compilation/DualSenseLab.zip)** · [Open the Unity project](#run-from-source)
 
-## Centre de test
+## Controller tester
 
-![Centre de test DualSense](Screenshots/DualsenseTester.png)
+![DualSenseLab controller tester on Windows](Screenshots/DualsenseTester.png)
 
-Le centre de test permet de contrôler :
+The test center lets you check:
 
-- les boutons, la croix directionnelle et le pavé tactile ;
-- les deux joysticks avec leurs coordonnées précises ;
-- les gâchettes analogiques L2 et R2 ;
-- les boutons L3 et R3 ;
-- le gyroscope et l’accéléromètre ;
-- le niveau de batterie et le mode de connexion ;
-- les moteurs de vibration grave et aigu ;
-- le haut-parleur et le microphone de la DualSense.
+- Buttons, D-pad and touchpad
+- Both analog sticks and their exact coordinates
+- L2 and R2 analog triggers
+- L3 and R3 stick clicks
+- Gyroscope and accelerometer
+- Battery level and connection type
+- Low- and high-frequency rumble motors
+- DualSense speaker and microphone
 
-La manette peut être utilisée en **USB** ou en **Bluetooth** pour les tests compatibles.
+Connect the controller via **USB** or **Bluetooth** for supported tests.
 
-## Calibration des joysticks
+## Analog stick calibration
 
-![Calibration des joysticks](Screenshots/Calibration.png)
+![DualSense analog stick calibration screen](Screenshots/Calibration.png)
 
-Le module de calibration affiche séparément les deux joysticks avec :
+The calibration module displays each stick separately, with:
 
-- leur position X/Y en temps réel ;
-- leur centrage au repos ;
-- la régularité de leur course ;
-- la couverture complète pendant une rotation ;
-- une procédure guidée de calibration matérielle.
+- Live X/Y position
+- Center position at rest
+- Smoothness across its range of motion
+- Full range coverage during a circular sweep
+- Guided hardware calibration
 
-> La calibration matérielle nécessite une DualSense standard connectée en USB.
+> Hardware calibration requires a standard DualSense connected via USB.
 
-## Test en situation de jeu
+## In-game controller test
 
-![Scène de test 3D](Screenshots/Scene-de-jeu.png)
+![3D gameplay scene for testing DualSense movement and stick precision](Screenshots/Scene-de-jeu.png)
 
-Une scène 3D permet de vérifier directement les déplacements et la précision des joysticks dans un environnement proche d’un véritable jeu.
+The 3D scene lets you check movement and stick precision in a game-like environment. It helps you spot stick drift, dead zones, poor return to center, uneven movement and momentary signal loss.
 
-Elle aide notamment à repérer :
+## Requirements
 
-- un drift ;
-- une zone morte ;
-- un mauvais retour au centre ;
-- un mouvement irrégulier ;
-- une perte momentanée de signal.
+- Windows 10 or Windows 11
+- PlayStation 5 DualSense controller
+- USB-C cable for hardware calibration
+- Unity Editor to open or modify the source project
 
-## Prérequis
+## Run the Windows build
 
-- Windows 10 ou Windows 11 ;
-- une manette PlayStation 5 DualSense ;
-- un câble USB-C pour la calibration matérielle ;
-- Unity pour ouvrir et modifier le projet source.
+Download [DualSenseLab.zip](Compilation/DualSenseLab.zip), extract the archive and run `DualSenseLab.exe`. Connect the controller and select a test.
 
-## Installation
+## Run from source
 
-Clone le dépôt :
+Clone the repository:
 
 ```bash
 git clone https://github.com/jpparein/DualSenseLab.git
 ```
 
-Puis :
+1. Open the project in Unity Hub. The repository uses Unity Editor `6000.3.16f1`.
+2. Connect the DualSense via USB or Bluetooth.
+3. Enter Play mode.
+4. Select a test.
 
-1. ouvre le projet depuis Unity Hub ;
-2. branche la DualSense en USB ou connecte-la en Bluetooth ;
-3. lance le projet ;
-4. sélectionne le test souhaité.
-
-## Technologies utilisées
+## Built with
 
 - Unity
 - C#
 - Unity Input System
-- Gestion des fonctionnalités HID de la DualSense
+- HID access for DualSense controller features
 
-## Licence
+## License
 
-Ce projet est distribué sous licence [MIT](LICENSE).
+This project is distributed under the [MIT license](LICENSE).
 
-DualSense et PlayStation sont des marques de Sony Interactive Entertainment.
-
-Ce projet indépendant n’est ni affilié à Sony, ni approuvé par Sony.
+DualSense and PlayStation are trademarks of Sony Interactive Entertainment. This independent project has no affiliation with or endorsement from Sony.
